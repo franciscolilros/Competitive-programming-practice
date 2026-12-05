@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+# https://codeforces.com/gym/106733/problem/E
+
+=======
+>>>>>>> 559ca4e1ae14b9e560a07b6b133f685b4b99807f
 import sys
 from bisect import bisect_left, bisect_right
 
