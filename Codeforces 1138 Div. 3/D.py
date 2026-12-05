@@ -1,3 +1,5 @@
+#https://codeforces.com/contest/2292/problem/D
+
 import sys
 
 input = sys.stdin.readline
