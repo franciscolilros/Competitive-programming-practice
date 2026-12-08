@@ -38,12 +38,12 @@ def solve():
             par[n] = root
         return root, (off[x0] if path else (0, 0))
 
-    def union(a, b, d):                     # a = b + d
+    def union(a, b, d):
         ra, oa = find(a)
         rb, ob = find(b)
         if ra == rb:
             return False
-        o = (ob[0] + d[0] - oa[0], ob[1] + d[1] - oa[1])   # ra = rb + o
+        o = (ob[0] + d[0] - oa[0], ob[1] + d[1] - oa[1])
         par[ra] = rb
         off[ra] = o
         if ra in pos and rb not in pos:
@@ -69,7 +69,6 @@ def solve():
     changed = True
     while changed:
         changed = False
-        # 1) calcular coordenadas
         for m, a, b in rules:
             M, A, B = get(m), get(a), get(b)
             if A and B and not M:
@@ -78,7 +77,6 @@ def solve():
                 changed |= setp(b, (2 * M[0] - A[0], 2 * M[1] - A[1]))
             elif M and B and not A:
                 changed |= setp(a, (2 * M[0] - B[0], 2 * M[1] - B[1]))
-        # 2) mismos extremos (por clase) => medios relacionados
         seen = {}
         for m, a, b in rules:
             ra, oa = find(a)
@@ -96,7 +94,6 @@ def solve():
                 changed |= union(m, m2, (dd[0] // 2, dd[1] // 2))
             else:
                 seen[key] = (m, s)
-        # 3) mismo medio (por clase) + extremo común => los otros extremos se relacionan
         groups = {}
         for m, a, b in rules:
             r, o = find(m)
